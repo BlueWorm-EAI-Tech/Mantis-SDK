@@ -7,7 +7,11 @@
 
 基于 Zenoh 的 Mantis 机器人控制 SDK，**无需安装 ROS2**。
 
-> 2026-05-11 | [Release Notes](./RELEASE_NOTES.md)
+📚 [文档目录](./docs/README.md) · [示例目录](./examples/README.md) · [更新记录](./RELEASE_NOTES.md)
+
+文档负责人：[@ACESUSUSU](https://github.com/ACESUSUSU)
+
+> 2026-06-16 | [Release Notes](./RELEASE_NOTES.md)
 ## 🚨 紧急版本兼容性说明 (CRITICAL COMPATIBILITY NOTICE)
 
 **SDK 版本与机器人端代码版本存在强绑定关系，请务必检查版本匹配！**
@@ -19,7 +23,7 @@
 | **v1.3.5** | **26.3.6.2 ~ < 26.5.11.1** | ✅ **兼容 (Compatible)** |
 | **v1.3.6 及以上** | **≥ 26.5.11.1** | ✅ **兼容 (Compatible)** |
 
-> ⚠️ **警告**：当前版本 `v1.3.7` 仅支持机器人端 `26.5.11.1` 及以上版本，版本区间必须严格匹配。
+> ⚠️ **警告**：当前版本 `v1.3.11` 仅支持机器人端 `26.5.11.1` 及以上版本，版本区间必须严格匹配。
 
 ## 3.0 兼容范围
 
