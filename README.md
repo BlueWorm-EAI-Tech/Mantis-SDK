@@ -7,7 +7,17 @@
 
 基于 Zenoh 的 Mantis 机器人控制 SDK，**无需安装 ROS2**。
 
-> 2026-05-11 | [Release Notes](./RELEASE_NOTES.md)
+> 最新版本：v1.3.11（2026-06-16） | [更新说明](./RELEASE_NOTES.md)
+
+## 快速导航
+
+| 需要完成的工作 | 入口 |
+| --- | --- |
+| 安装 SDK 并连接机器人 | [安装](#安装) · [连接方式](#连接方式) |
+| 按功能查找可运行示例 | [examples/README.md](examples/README.md) |
+| 查看 API 文档 | [docs/index.html](docs/index.html) |
+| 核对版本变化和兼容要求 | [RELEASE_NOTES.md](RELEASE_NOTES.md) |
+
 ## 🚨 紧急版本兼容性说明 (CRITICAL COMPATIBILITY NOTICE)
 
 **SDK 版本与机器人端代码版本存在强绑定关系，请务必检查版本匹配！**
@@ -19,7 +29,7 @@
 | **v1.3.5** | **26.3.6.2 ~ < 26.5.11.1** | ✅ **兼容 (Compatible)** |
 | **v1.3.6 及以上** | **≥ 26.5.11.1** | ✅ **兼容 (Compatible)** |
 
-> ⚠️ **警告**：当前版本 `v1.3.7` 仅支持机器人端 `26.5.11.1` 及以上版本，版本区间必须严格匹配。
+> ⚠️ **警告**：当前版本 `v1.3.11` 属于“v1.3.6 及以上”区间，仅支持机器人端 `26.5.11.1` 及以上版本。连接真机前必须核对版本区间。
 
 ## 3.0 兼容范围
 
@@ -325,11 +335,11 @@ with Mantis(ip="192.168.1.100") as robot:
     robot.left_arm.set_wrist_pitch(0.3)      # 腕俯仰
     robot.left_arm.set_wrist_yaw(0.0)        # 腕偏航
     time.sleep(2)
-  
+
     # 一次性设置全部关节
     robot.left_arm.set_joints([0.5, 0.2, 0.1, 0.8, 0.0, 0.3, 0.0])
     time.sleep(2)
-  
+
     # 回到零位
     robot.left_arm.home()
     robot.right_arm.home()
@@ -338,7 +348,7 @@ with Mantis(ip="192.168.1.100") as robot:
     # IK 控制 (新增)
     # 绝对位姿控制，移动左臂到指定位置 (x, y, z) 和姿态 (roll, pitch, yaw)
     robot.left_arm.ik(0.5, 0.2, 0.3, 0, 0, 0, True)
-    
+
     # 增量控制，移动左臂在目前的位姿上增量
     robot.left_arm.ik(0.5, 0.2, 0.3, 0, 0, 0, False)
 
@@ -355,16 +365,16 @@ with Mantis(ip="192.168.1.100") as robot:
     robot.left_gripper.open()
     robot.right_gripper.open()
     time.sleep(1)
-  
+
     # 半开
     robot.left_gripper.half_open()
     time.sleep(1)
-  
+
     # 闭合
     robot.left_gripper.close()
     robot.right_gripper.close()
     time.sleep(1)
-  
+
     # 自定义位置 (0.0 ~ 1.0)
     robot.left_gripper.set_position(0.7)
     time.sleep(1)
@@ -380,23 +390,23 @@ with Mantis(ip="192.168.1.100") as robot:
     # 向左看
     robot.head.look_left()
     time.sleep(1)
-  
+
     # 向右看
     robot.head.look_right()
     time.sleep(1)
-  
+
     # 向上看
     robot.head.look_up()
     time.sleep(1)
-  
+
     # 向下看
     robot.head.look_down()
     time.sleep(1)
-  
+
     # 回中
     robot.head.center()
     time.sleep(1)
-  
+
     # 自定义角度
     robot.head.set_pose(pitch=0.2, yaw=-0.3)
     time.sleep(1)
@@ -410,22 +420,22 @@ from mantis import Mantis
 with Mantis(ip="192.168.1.100") as robot:
     # 前进 0.5 米（阻塞，完成后自动停止）
     robot.chassis.forward(0.5)
-  
+
     # 后退 0.3 米
     robot.chassis.backward(0.3)
-  
+
     # 左移 0.2 米
     robot.chassis.strafe_left(0.2)
-  
+
     # 左转 90 度
     robot.chassis.turn_left(90)
-  
+
     # 自定义速度前进
     robot.chassis.forward(1.0, speed=2.0)
-  
+
     # 组合运动：边走边转
     robot.chassis.move(x=0.5, y=0.2, angle=45)
-  
+
     # 地面摩擦力大时，设置补偿系数
     robot.chassis.set_friction(linear=1.5, angular=2.0)
     robot.chassis.forward(1.0)  # 现在能走到 1 米了
@@ -444,25 +454,25 @@ with Mantis(sim=True) as robot:
     robot.right_arm.set_shoulder_pitch(-0.5)  # 等待完成
     robot.head.look_left()                    # 等待完成
     # 总耗时 = 三个动作时间之和
-  
+
     # ===== 并行运动（快）=====
     robot.left_arm.set_shoulder_pitch(-0.5, block=False)   # 立即返回
     robot.right_arm.set_shoulder_pitch(-0.5, block=False)  # 立即返回
     robot.head.look_left(block=False)                      # 立即返回
     robot.wait()  # 等待已发出的 SDK 手臂命令完成；非手臂仍等待系统运动状态
     # 总耗时 = 最慢动作的时间
-  
+
     # ===== 分组运动 =====
     # 第一组：双臂
     robot.left_arm.set_shoulder_pitch(-0.3, block=False)
     robot.right_arm.set_shoulder_pitch(-0.3, block=False)
     robot.wait()
-  
+
     # 第二组：头部 + 腰部
     robot.head.look_down(block=False)
     robot.waist.up(0.05, block=False)
     robot.wait()
-  
+
     # 第三组：双夹爪
     robot.left_gripper.open(block=False)
     robot.right_gripper.open(block=False)
@@ -484,7 +494,7 @@ def on_status(data):
 with Mantis(ip="192.168.1.100") as robot:
     # 注册系统状态回调
     robot.subscribe_status(on_status)
-  
+
     # 保持运行，接收状态
     time.sleep(10)
 ```
@@ -496,34 +506,34 @@ from mantis import Mantis
 
 with Mantis(ip="192.168.1.100") as robot:
     print("开始综合演示...")
-  
+
     # 1. 头部环顾（阻塞模式）
     robot.head.look_left()
     robot.head.look_right()
     robot.head.center()
-  
+
     # 2. 双臂抬起（并行）
     robot.left_arm.set_shoulder_pitch(-0.5, block=False)
     robot.right_arm.set_shoulder_pitch(-0.5, block=False)
     robot.wait()
-  
+
     # 3. 夹爪开合（并行）
     robot.left_gripper.open(block=False)
     robot.right_gripper.open(block=False)
     robot.wait()
-  
+
     robot.left_gripper.close(block=False)
     robot.right_gripper.close(block=False)
     robot.wait()
-  
+
     # 4. 底盘移动（基于距离，安全）
     robot.chassis.forward(0.3)
     robot.chassis.turn_left(90)
     robot.chassis.backward(0.3)
-  
+
     # 5. 回到初始位置
     robot.home()
-  
+
     print("演示完成！")
 ```
 
